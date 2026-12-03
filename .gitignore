@@ -1,0 +1,6 @@
+dist-newstyle/
+*~
+.ghc.environment.*
+input/
+.aoc-session
+.DS_Store

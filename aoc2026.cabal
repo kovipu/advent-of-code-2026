@@ -1,0 +1,61 @@
+cabal-version:      3.0
+name:               aoc2026
+version:            2026.0
+synopsis:           Advent of Code 2026 solutions
+license:            NONE
+build-type:         Simple
+
+common shared
+  default-language:   GHC2021
+  default-extensions:
+    GADTs
+    LambdaCase
+    MultiWayIf
+    OverloadedRecordDot
+    OverloadedStrings
+    RecordWildCards
+  build-depends:
+    , ansi-terminal
+    , attoparsec
+    , base                  >=4.7 && <5
+    , containers
+    , directory
+    , hashable
+    , mtl
+    , optparse-applicative
+    , parser-combinators
+    , text
+    , time
+    , unordered-containers
+    , vector
+  ghc-options:        -O2
+
+library
+  import:          shared
+  hs-source-dirs:  src
+  exposed-modules:
+    Days.Day01
+    Days.Day02
+    Days.Day03
+    Days.Day04
+    Days.Day05
+    Days.Day06
+    Days.Day07
+    Days.Day08
+    Days.Day09
+    Days.Day10
+    Days.Day11
+    Days.Day12
+    Program.Color
+    Program.RunDay
+    Util.Lib
+    Util.Pair
+    Util.Parsers
+    Util.Util
+
+executable aoc
+  import:         shared
+  main-is:        Main.hs
+  hs-source-dirs: app
+  build-depends:  aoc2026
+  ghc-options:    -threaded -rtsopts
