@@ -35,14 +35,10 @@ inputParser = error "Not implemented yet!"
 ------------ TYPES ------------
 type Input = Void
 
-type OutputA = Void
-
-type OutputB = Void
-
 ------------ PART A ------------
-partA :: Input -> OutputA
+partA :: Input -> Int
 partA = error "Not implemented yet!"
 
 ------------ PART B ------------
-partB :: Input -> OutputB
+partB :: Input -> Int
 partB = error "Not implemented yet!"

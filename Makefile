@@ -21,15 +21,16 @@ example:
 fetch:
 	scripts/fetch.sh $(DAY)
 
-# Recompile + rerun on every save (ghcid over a multi-component repl, so src/ edits reload)
+# Recompile + rerun on every save (ghcid over a multi-component repl, so src/ edits reload).
+# --warnings: still run when there are only warnings (e.g. a missing signature)
 REPL  := cabal repl -v0 --enable-multi-repl exe:aoc lib:aoc2026
 RUNIN  = Main.performDay (Main.Options (Main.OneDay $(DAY) $(1)) Program.RunDay.Timings)
 
 watch:
-	ghcid -c "$(REPL)" -T "$(call RUNIN,Nothing)"
+	ghcid --warnings -c "$(REPL)" -T "$(call RUNIN,Nothing)"
 
 watch-example:
-	ghcid -c "$(REPL)" -T "$(call RUNIN,(Just \"input/Day$(D2).example.txt\"))"
+	ghcid --warnings -c "$(REPL)" -T "$(call RUNIN,(Just \"input/Day$(D2).example.txt\"))"
 
 all:
 	$(RUN) --all-days -t

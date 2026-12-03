@@ -40,6 +40,7 @@ partA = slop (flip compare)
 partB :: Input -> OutputB
 partB = slop compare
 
+slop :: (Int -> Int -> Ordering) -> Input -> Int
 slop f =
   foldl
     (\acc (a, _) -> acc * a)
