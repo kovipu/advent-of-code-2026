@@ -12,9 +12,18 @@ import qualified Data.Vector as Vec
 import qualified Util.Util as U
 
 import qualified Program.RunDay as R (runDay, Day)
-import Data.Attoparsec.Text
+-- attoparsec's take/takeWhile clash with Prelude's; use P.take / P.takeWhile for the parser versions
+import Data.Attoparsec.Text hiding (take, takeWhile)
+import qualified Data.Attoparsec.Text as P
 import Data.Void
 {- ORMOLU_ENABLE -}
+
+{- Helpers (see README):
+  Util.Util as U: freq, chunksOf, chunksByPredicate, mapFromNestedLists, mapBoundingBox, (!!?), traceShowIdWithContext
+  Util.Lib:       enumerate, getNeighbors, replace1D, replace2D
+  Util.Parsers:   coordinateParser, around
+  Util.Pair:      Pair (applicative pair), (<+>)
+-}
 
 runDay :: R.Day
 runDay = R.runDay inputParser partA partB

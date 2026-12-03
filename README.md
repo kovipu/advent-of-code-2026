@@ -28,6 +28,20 @@ Under the hood, all targets call `cabal run aoc -- [-d DAY] [-i FILE] [-t|-v] [-
 
 - `src/Days/DayXX.hs`: one module per day (12 days), each with `inputParser`, `partA` and `partB`
 - `src/Program/`: runner (timing, error catching, colours)
-- `src/Util/`: shared helpers carried over from previous years
+- `src/Util/`: shared helpers carried over from previous years (listed below)
 - `scripts/DayTemplate.hs`: the stub the day files were generated from
 - `scripts/fetch.sh`: input downloader (set `AOC_USER_AGENT` to identify yourself to AoC)
+
+## Helpers
+
+| Module | What's in it |
+| --- | --- |
+| `Util.Util` (imported as `U`) | `freq` (count occurrences into a `Map`), `chunksOf`, `chunksByPredicate`, `mapFromNestedLists`, `mapBoundingBox`, `(!!?)` (safe index), `traceShowIdWithContext` |
+| `Util.Lib` | `enumerate`, `getNeighbors` (8-directional, list grid), `replace1D`, `replace2D` |
+| `Util.Parsers` | `coordinateParser` (grid text to `Map (x, y) a`), `around` |
+| `Util.Pair` | `Pair`, a two-element applicative, with `(<+>)` |
+
+## Conventions
+
+- Attoparsec is imported with `take`/`takeWhile` hidden, since they clash with the Prelude; use `P.take` / `P.takeWhile`.
+- Warnings on: missing signatures and incomplete patterns. HLS shows them inline.

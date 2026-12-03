@@ -28,7 +28,12 @@ common shared
     , time
     , unordered-containers
     , vector
-  ghc-options:        -O2
+  ghc-options:
+    -O2
+    -Wmissing-signatures
+    -Wincomplete-patterns
+    -Wincomplete-uni-patterns
+    -Wincomplete-record-updates
 
 library
   import:          shared
