@@ -62,12 +62,16 @@ type OutputB = Int
 partA :: Input -> OutputA
 partA prog = snd $ foldl (\(pos, dist) inst -> (inst, dist + distanceBetween pos inst)) (Red, 0) prog
 
+distanceBetween :: Color -> Color -> Int
 distanceBetween a b = distancesMap ! a ! b
 
+pattern :: [Color]
 pattern = [Red, Orange, Yellow, Green, Blue, Violet]
 
+distancesMap :: HashMap Color (HashMap Color Int)
 distancesMap = HM.fromList $ map (\a -> (a, distances a)) pattern
 
+distances :: Color -> HashMap Color Int
 distances a = HM.fromList $ map (\b -> (b, distanceTo a b)) pattern
   where
     distanceTo a b =

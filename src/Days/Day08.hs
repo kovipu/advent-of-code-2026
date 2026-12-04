@@ -19,7 +19,7 @@ import Data.Void
 {- ORMOLU_ENABLE -}
 
 {- Helpers (see README):
-  Util.Util as U: freq, chunksOf, chunksByPredicate, mapFromNestedLists, mapBoundingBox, (!!?), traceShowIdWithContext
+  Util.Util as U: freq, combinations, chunksOf, chunksByPredicate, mapFromNestedLists, mapBoundingBox, (!!?), traceShowIdWithContext
   Util.Lib:       enumerate, getNeighbors, replace1D, replace2D
   Util.Parsers:   coordinateParser, around
   Util.Pair:      Pair (applicative pair), (<+>)

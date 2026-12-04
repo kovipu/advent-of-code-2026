@@ -36,7 +36,7 @@ Under the hood, all targets call `cabal run aoc -- [-d DAY] [-i FILE] [-t|-v] [-
 
 | Module | What's in it |
 | --- | --- |
-| `Util.Util` (imported as `U`) | `freq` (count occurrences into a `Map`), `chunksOf`, `chunksByPredicate`, `mapFromNestedLists`, `mapBoundingBox`, `(!!?)` (safe index), `traceShowIdWithContext` |
+| `Util.Util` (imported as `U`) | `freq` (count occurrences into a `Map`), `combinations` (all k-element groups of a list), `chunksOf`, `chunksByPredicate`, `mapFromNestedLists`, `mapBoundingBox`, `(!!?)` (safe index), `traceShowIdWithContext` |
 | `Util.Lib` | `enumerate`, `getNeighbors` (8-directional, list grid), `replace1D`, `replace2D` |
 | `Util.Parsers` | `coordinateParser` (grid text to `Map (x, y) a`), `around` |
 | `Util.Pair` | `Pair`, a two-element applicative, with `(<+>)` |

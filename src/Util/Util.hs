@@ -15,6 +15,17 @@ This module contains a series of miscellaneous utility functions that I have fou
 freq :: (Ord a) => [a] -> Map a Int
 freq = Map.fromListWith (+) . fmap (,1)
 
+-- Takes a size k and a list.
+-- Returns every way to choose k elements from the list (order within each group follows the list;
+-- each group appears once). Unique by position, not by value: nub the input first if that matters.
+-- For example:
+--     Input: 2 [a,b,c]
+--     Output: [[a,b],[a,c],[b,c]]
+combinations :: Int -> [a] -> [[a]]
+combinations 0 _ = [[]]
+combinations _ [] = []
+combinations k (x : xs) = map (x :) (combinations (k - 1) xs) ++ combinations k xs
+
 -- Takes a nested list (to be thought of as a 2D structure).
 -- Returns a map from "co-ordinates" to the items in the list.
 -- For example:

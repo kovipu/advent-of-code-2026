@@ -16,6 +16,10 @@ import qualified Program.RunDay as R (runDay, Day)
 import Data.Attoparsec.Text hiding (take, takeWhile)
 import qualified Data.Attoparsec.Text as P
 import Data.Void
+
+import Util.Lib (enumerate)
+import Util.Parsers (coordinateParser)
+import Util.Util as U
 {- ORMOLU_ENABLE -}
 
 {- Helpers (see README):
@@ -30,14 +34,41 @@ runDay = R.runDay inputParser partA partB
 
 ------------ PARSER ------------
 inputParser :: Parser Input
-inputParser = error "Not implemented yet!"
+inputParser = coordinateParser Just 0
 
 ------------ TYPES ------------
-type Input = Void
+type Input = Map (Int, Int) Char
 
 ------------ PART A ------------
 partA :: Input -> Int
-partA = error "Not implemented yet!"
+partA input = length $ foldl (\acc (x, y) -> addSquare trees acc (x, y)) Set.empty trees
+  where
+    addSquare trees acc (x, y) =
+      foldl
+        ( \acc' (x', y') ->
+            let -- find other corners -> if they exist add the square to acc
+                -- the same `elem` bullshit
+                side = abs (x - x')
+                cornerC = (x, y + side)
+                cornerD = (x', y + side)
+                square = Set.fromList [(x, y), (x', y'), cornerC, cornerD]
+             in if all (\corner -> corner `elem` trees) square
+                  then Set.insert square acc'
+                  else acc'
+        )
+        acc
+        sameY
+      where
+        sameY :: List (Int, Int)
+        sameY =
+          filter
+            ( \(x', y') ->
+                -- same Y different X
+                y == y' && x /= x'
+            )
+            trees
+
+    trees = Map.keys $ Map.filter (== '#') input
 
 ------------ PART B ------------
 partB :: Input -> Int
