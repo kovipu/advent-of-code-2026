@@ -1,8 +1,11 @@
 module Days.Day05 (runDay) where
 
 {- ORMOLU_DISABLE -}
+import Control.Applicative ((<|>))
 import Data.List
+import Data.List.Utils (replace)
 import Data.Map.Strict (Map)
+import           Data.Functor            (($>))
 import qualified Data.Map.Strict as Map
 import Data.Maybe
 import Data.Set (Set)
@@ -16,6 +19,8 @@ import qualified Program.RunDay as R (runDay, Day)
 import Data.Attoparsec.Text hiding (take, takeWhile)
 import qualified Data.Attoparsec.Text as P
 import Data.Void
+
+import Util.Util (combinations)  
 {- ORMOLU_ENABLE -}
 
 {- Helpers (see README):
@@ -30,14 +35,50 @@ runDay = R.runDay inputParser partA partB
 
 ------------ PARSER ------------
 inputParser :: Parser Input
-inputParser = error "Not implemented yet!"
+inputParser = parseMicrowaveButton `sepBy` space
+
+parseMicrowaveButton :: Parser MicrowaveButton
+parseMicrowaveButton = do
+  char '['
+  op <- bksp <|> oct <|> repl <|> div <|> mul <|> val
+  char ']'
+  pure op
+  where
+    bksp = string "bksp" $> Bksp
+    oct = string "oct" $> Oct
+    repl = do
+      a <- decimal
+      string "->"
+      Repl a <$> decimal
+    div = do
+      char '/'
+      Div <$> decimal
+    mul = do
+      char '*'
+      Mul <$> decimal
+    val = Val <$> decimal
 
 ------------ TYPES ------------
-type Input = Void
+type Input = [MicrowaveButton]
+
+data MicrowaveButton = Val Int | Mul Int | Div Int | Repl Text Text | Oct | Bksp deriving (Show)
 
 ------------ PART A ------------
-partA :: Input -> Int
-partA = error "Not implemented yet!"
+-- partA :: Input -> Int
+partA buttons = combos
+  where
+    combos = [c | n <- [0 .. 3], c <- combinations n buttons]
+
+-- calculate :: [MicrowaveButton] -> Int
+-- calculate =
+--   foldl
+--     ( \acc btn -> case btn of
+--         Val n -> acc * 10 + n
+--         Mul n -> acc * n
+--         Div n -> acc / n
+--         Repl a b -> show a
+--     )
+--     0
 
 ------------ PART B ------------
 partB :: Input -> Int

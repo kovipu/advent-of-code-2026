@@ -1,4 +1,4 @@
-# Usage: make run DAY=3 | make example DAY=3 | make fetch [DAY=3] | make watch[-example] DAY=3 | make all
+# Usage: make run DAY=3 | make example DAY=3 | make fetch [DAY=3] | make watch[-example] DAY=3 [VERBOSE=1] | make all
 DAY ?= $(shell TZ=America/New_York date +%-d)
 D2  := $(shell printf %02d $(DAY))
 RUN := cabal run -v0 aoc --
@@ -24,7 +24,9 @@ fetch:
 # Recompile + rerun on every save (ghcid over a multi-component repl, so src/ edits reload).
 # --warnings: still run when there are only warnings (e.g. a missing signature)
 REPL  := cabal repl -v0 --enable-multi-repl exe:aoc lib:aoc2026
-RUNIN  = Main.performDay (Main.Options (Main.OneDay $(DAY) $(1)) Program.RunDay.Timings)
+# VERBOSE=1: also print the parser output and error messages (like make example)
+LEVEL := $(if $(VERBOSE),Verbose,Timings)
+RUNIN  = Main.performDay (Main.Options (Main.OneDay $(DAY) $(1)) Program.RunDay.$(LEVEL))
 
 watch:
 	ghcid --warnings -c "$(REPL)" -T "$(call RUNIN,Nothing)"

@@ -22,6 +22,7 @@ common shared
     , containers
     , directory
     , hashable
+    , MissingH
     , mtl
     , optparse-applicative
     , parser-combinators
